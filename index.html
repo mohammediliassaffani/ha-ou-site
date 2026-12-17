@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>The First HA OU Team Building — Hirschmann Automotive</title>
+  <meta name="description" content="Official Invitation — The First HA OU Team Building by Hirschmann Automotive. Thursday, 24 December 2026 at Radisson Blu Resort Saïdia." />
+
+  <!-- Google Fonts: Montserrat, Kaushan Script, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#040E33',
+              900: '#071547',
+              800: '#0B226B',
+            },
+            royal: '#1248C2',
+            cyanGlow: '#00B4FF',
+            goldStart: '#EAB308',
+            goldEnd: '#FDE047',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            script: ['Kaushan Script', 'cursive'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'cyan-glow': '0 0 28px rgba(0, 180, 255, 0.35)',
+            'gold-glow': '0 0 28px rgba(234, 179, 8, 0.4)',
+            'card-glow': '0 10px 40px -10px rgba(0, 180, 255, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Midnight Navy Gradient */
+    body {
+      background: radial-gradient(circle at 50% 15%, #0B226B 0%, #061340 45%, #040E33 100%);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Lock scroll while envelope overlay is active */
+    body.overlay-active {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Glassmorphism utility */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(18, 72, 194, 0.18) 0%, rgba(4, 14, 51, 0.65) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 180, 255, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 180, 255, 0.55);
+      box-shadow: 0 12px 36px -8px rgba(0, 180, 255, 0.28);
+      transform: translateY(-4px);
+    }
+
+    /* Gradient Text */
+    .text-gradient-cyan-gold {
+      background: linear-gradient(95deg, #00B4FF 0%, #7DD3FC 42%, #FDE047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-gradient-gold {
+      background: linear-gradient(90deg, #EAB308 0%, #FEF08A 50%, #EAB308 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* 3D Envelope Styling */
+    .envelope-scene {
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(330px, 86vw);
+      height: min(220px, 57vw);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #1656E0 0%, #0E3A9E 100%);
+      border-radius: 14px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 180, 255, 0.28);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      overflow: hidden;
+    }
+
+    /* Envelope inner letter card */
+    .envelope-card {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 10%;
+      height: 82%;
+      background: linear-gradient(160deg, #07174A 0%, #040E33 100%);
+      border: 2px solid #EAB308;
+      border-radius: 10px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(234, 179, 8, 0.35);
+      transform: translateY(25px);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.5s ease 0.2s;
+    }
+
+    .envelope-wrapper.opened .envelope-card {
+      transform: translateY(-105px) scale(1.06);
+      opacity: 1;
+    }
+
+    /* Front pocket triangles */
+    .envelope-front-left {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #1248C2 0%, #0B2E82 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      border-radius: 14px;
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(225deg, #1248C2 0%, #0B2E82 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+      border-radius: 14px;
+    }
+
+    .envelope-front-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      background: linear-gradient(0deg, #0D3594 0%, #1552DB 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 14px;
+      filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 30;
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .envelope-flap-shape {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #1C60F2 0%, #1248C2 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 10;
+    }
+
+    /* Metallic Silver Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 35;
+      width: 66px;
+      height: 66px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #F8FAFC 0%, #CBD5E1 40%, #94A3B8 75%, #475569 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 0 20px rgba(0, 180, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      transform: translate(-50%, -50%) scale(1.3);
+      opacity: 0;
+    }
+
+    /* Pulse ring around seal */
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 180, 255, 0.55); }
+      50% { box-shadow: 0 0 0 14px rgba(0, 180, 255, 0); }
+    }
+    .seal-pulse {
+      animation: sealPulse 2.2s infinite;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating subtle animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* Playful Mystery Box shake animation */
+    @keyframes mysteryShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.1); }
+      40% { transform: rotate(10deg) scale(1.12); }
+      60% { transform: rotate(-8deg) scale(1.08); }
+      80% { transform: rotate(6deg) scale(1.04); }
+    }
+    .mystery-shake {
+      animation: mysteryShake 0.55s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="overlay-active selection:bg-cyanGlow/30 selection:text-white">
+
+  <!-- Ambient Starfield & Light-Trail Background Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Dedicated Confetti Overlay Canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[120]"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 0: INTERACTIVE ENTRY OVERLAY (ENVELOPE REVEAL)                -->
+  <!-- ===================================================================== -->
+  <div id="introOverlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-between px-5 py-7 sm:py-10 bg-gradient-to-b from-[#040E33] via-[#081A54] to-[#040E33] transition-opacity duration-700">
+
+    <!-- Top bar inside overlay: Logo + FR/EN Toggle -->
+    <div class="w-full max-w-4xl flex items-center justify-between z-10">
+      <div class="flex items-center gap-2.5">
+        <!-- Official Hirschmann Automotive SVG Emblem + Wordmark -->
+        <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 100 100" fill="none" aria-label="Hirschmann Automotive Emblem">
+          <circle cx="50" cy="50" r="44" stroke="#00B4FF" stroke-width="8" />
+          <path d="M51 7 C38 28 31 54 31 87" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" />
+          <path d="M35 45 C46 27 65 30 71 53 C74 65 74 75 73 84" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" />
+        </svg>
+        <div class="leading-none">
+          <div class="font-display font-extrabold tracking-wider text-xs sm:text-sm text-white">HIRSCHMANN</div>
+          <div class="font-sans font-medium tracking-[0.22em] text-[9px] sm:text-[10px] text-slate-300 mt-0.5">AUTOMOTIVE</div>
+        </div>
+      </div>
+
+      <!-- Language Switcher on Intro -->
+      <div class="flex items-center bg-navy-900/80 border border-cyanGlow/30 rounded-full p-1 backdrop-blur-md">
+        <button type="button" onclick="setLanguage('en')" class="lang-btn-en px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all">EN</button>
+        <button type="button" onclick="setLanguage('fr')" class="lang-btn-fr px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all">FR</button>
+      </div>
+    </div>
+
+    <!-- Center: Headline + Interactive 3D Envelope -->
+    <div class="flex flex-col items-center text-center my-auto z-10">
+      <p class="text-cyanGlow text-xs sm:text-sm uppercase tracking-[0.28em] font-semibold mb-2" data-i18n="intro_badge">OFFICIAL INVITATION</p>
+      <h1 class="font-script text-3xl sm:text-5xl text-white drop-shadow-[0_4px_20px_rgba(0,180,255,0.4)] mb-10 sm:mb-12" data-i18n="intro_headline">
+        An invitation awaits you...
+      </h1>
+
+      <!-- 3D Envelope -->
+      <div class="envelope-scene">
+        <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open Invitation Envelope">
+          <div class="envelope-body"></div>
+
+          <!-- Inner Gold-Bordered Invitation Card -->
+          <div class="envelope-card">
+            <span class="text-[10px] uppercase tracking-[0.25em] text-goldEnd font-bold mb-1" data-i18n="card_label">INVITATION</span>
+            <span class="font-display font-black italic text-lg sm:text-xl text-white leading-tight">HA OU</span>
+            <span class="font-script text-xl sm:text-2xl text-gradient-cyan-gold leading-tight">Team Building</span>
+            <span class="text-[10px] text-slate-300 mt-1.5 tracking-widest">24.12.2026 • SAÏDIA</span>
+          </div>
+
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+
+          <!-- Top Flap -->
+          <div class="envelope-flap">
+            <div class="envelope-flap-shape"></div>
+          </div>
+
+          <!-- Metallic Silver Wax Seal with Hirschmann 'h' -->
+          <div class="wax-seal seal-pulse">
+            <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" stroke="#0B226B" stroke-width="8.5" />
+              <path d="M51 9 C38 29 31 54 31 85" stroke="#0B226B" stroke-width="9" stroke-linecap="round" />
+              <path d="M35 45 C46 27 65 30 71 53 C74 65 74 75 73 83" stroke="#0B226B" stroke-width="9" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tap CTA -->
+      <button id="openEnvelopeBtn" type="button" class="mt-10 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-royal/80 hover:bg-royal border border-cyanGlow/50 text-white text-xs sm:text-sm font-bold tracking-[0.2em] uppercase shadow-cyan-glow transition-all active:scale-95">
+        <span data-i18n="intro_cta">TAP THE ENVELOPE</span>
+        <svg class="w-4 h-4 text-cyanGlow animate-bounce" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom: Subtle Skip Option -->
+    <div class="z-10">
+      <button id="skipIntroBtn" type="button" class="text-xs text-slate-400 hover:text-white underline underline-offset-4 tracking-wider transition-colors" data-i18n="intro_skip">
+        Skip intro
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: FIXED TOP NAVIGATION BAR                                   -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-navy-950/75 backdrop-blur-md border-b border-cyanGlow/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Compact Hirschmann Automotive SVG Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <svg class="w-9 h-9 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" aria-label="Hirschmann Automotive Logo">
+          <circle cx="50" cy="50" r="44" stroke="#00B4FF" stroke-width="8" />
+          <path d="M51 7 C38 28 31 54 31 87" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" />
+          <path d="M35 45 C46 27 65 30 71 53 C74 65 74 75 73 84" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" />
+        </svg>
+        <div class="leading-none">
+          <div class="font-display font-extrabold tracking-wider text-xs sm:text-sm text-white">HIRSCHMANN</div>
+          <div class="font-sans font-medium tracking-[0.22em] text-[9px] sm:text-[10px] text-slate-300 mt-0.5">AUTOMOTIVE</div>
+        </div>
+      </a>
+
+      <!-- Glassmorphic FR | EN Switcher -->
+      <div class="flex items-center bg-navy-900/80 border border-cyanGlow/30 rounded-full p-1 shadow-sm">
+        <button type="button" onclick="setLanguage('en')" class="lang-btn-en px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all">EN</button>
+        <button type="button" onclick="setLanguage('fr')" class="lang-btn-fr px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main id="top" class="relative z-10 pt-16">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: HERO SECTION                                             -->
+    <!-- =================================================================== -->
+    <section class="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-12 pb-28 overflow-hidden">
+      <!-- Radial Center Glow -->
+      <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-royal/25 blur-[110px] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+        <!-- Pre-headline -->
+        <p class="text-cyanGlow font-semibold text-xs sm:text-sm uppercase tracking-[0.28em] mb-5" data-i18n="hero_pre">
+          Something exciting is coming...
+        </p>
+
+        <!-- Royal Blue Rough-Edged Brush-Stroke Banner behind "THE FIRST" -->
+        <div class="relative inline-flex items-center justify-center px-8 py-2.5 mb-2">
+          <svg class="absolute inset-0 w-full h-full -z-10 drop-shadow-[0_6px_18px_rgba(18,72,194,0.65)]" viewBox="0 0 320 68" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M12,10 C65,4 245,2 308,9 C316,10 318,22 312,32 C317,42 314,56 302,59 C235,65 75,64 16,58 C5,57 2,44 8,34 C3,23 5,11 12,10 Z" fill="#1248C2" />
+            <path d="M4,18 L22,14 M302,15 L319,19 M8,52 L28,56 M294,54 L316,49" stroke="#00B4FF" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+          </svg>
+          <span class="font-display font-black italic tracking-[0.16em] text-lg sm:text-2xl text-white uppercase" data-i18n="hero_first">
+            THE FIRST
+          </span>
+        </div>
+
+        <!-- Main Title: HA OU + Team Building -->
+        <h1 class="flex flex-col items-center">
+          <span class="font-display font-black italic text-6xl sm:text-8xl tracking-tight text-white drop-shadow-[0_8px_28px_rgba(0,180,255,0.35)] leading-none">
+            HA OU
+          </span>
+          <span class="font-script text-5xl sm:text-7xl text-gradient-cyan-gold -mt-1 sm:-mt-2 pb-2 drop-shadow-[0_4px_20px_rgba(0,180,255,0.3)]">
+            Team Building
+          </span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="mt-4 text-base sm:text-xl font-medium text-slate-200 max-w-xl" data-i18n="hero_sub">
+          One Team. One Journey. One Celebration.
+        </p>
+
+        <!-- Metadata Pill -->
+        <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-5 py-2.5 rounded-full bg-navy-900/80 border border-cyanGlow/40 backdrop-blur-md shadow-cyan-glow text-xs sm:text-sm font-bold tracking-widest uppercase text-white">
+          <span class="text-goldEnd">✦</span>
+          <span data-i18n="hero_pill">24 DECEMBER 2026 • RADISSON BLU – SAÏDIA</span>
+          <span class="text-goldEnd">✦</span>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+          <button type="button" onclick="downloadICS()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-royal via-blue-600 to-cyanGlow text-white font-bold text-sm tracking-wide shadow-cyan-glow hover:brightness-110 active:scale-95 transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span data-i18n="btn_calendar">Add to Calendar</span>
+          </button>
+
+          <a href="#countdown" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/25 text-white font-semibold text-sm tracking-wide backdrop-blur-md active:scale-95 transition-all">
+            <span data-i18n="btn_discover">Discover the Day</span>
+            <svg class="w-4 h-4 text-cyanGlow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cheering Crowd Silhouette along Hero Bottom Edge -->
+      <div class="absolute bottom-0 inset-x-0 pointer-events-none select-none opacity-45">
+        <svg class="w-full h-24 sm:h-32" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="crowdGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0B226B" />
+              <stop offset="100%" stop-color="#040E33" />
+            </linearGradient>
+          </defs>
+          <path d="M0,160 L0,115 C20,108 32,72 45,78 C55,82 58,108 72,102 C85,96 92,55 108,60 C122,64 125,105 142,104 C160,102 168,75 182,78 C196,81 200,112 220,108 C236,105 245,62 260,66 C274,70 278,106 296,102 C314,98 322,74 338,79 C352,84 358,114 378,110 C395,106 408,54 424,58 C438,62 442,104 460,100 C478,96 488,72 504,76 C518,80 524,110 544,106 C562,102 572,60 588,64 C602,68 608,108 628,104 C646,100 656,74 672,78 C688,82 694,112 714,108 C734,104 745,56 762,60 C778,64 782,106 802,102 C820,98 830,72 846,76 C862,80 868,112 888,108 C908,104 918,58 935,62 C950,66 956,106 976,102 C994,98 1004,74 1020,78 C1036,82 1042,114 1062,110 C1082,106 1094,54 1110,58 C1126,62 1130,106 1150,102 C1168,98 1178,72 1194,76 C1210,80 1216,112 1236,108 C1256,104 1268,60 1284,64 C1300,68 1306,106 1326,102 C1344,98 1356,74 1372,78 C1388,82 1396,110 1416,106 C1428,104 1435,96 1440,92 L1440,160 Z" fill="url(#crowdGrad)" />
+          <path d="M0,158 Q720,128 1440,158" stroke="#00B4FF" stroke-width="1.5" opacity="0.4" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: LIVE COUNTDOWN BAR                                       -->
+    <!-- =================================================================== -->
+    <section id="countdown" class="py-12 sm:py-16 px-4 sm:px-6 reveal">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="font-script text-3xl sm:text-5xl text-gradient-gold mb-8" data-i18n="countdown_title">
+          Are you ready?
+        </h2>
+
+        <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto">
+          <!-- Days -->
+          <div class="glass-card rounded-2xl py-4 sm:py-6 px-2 flex flex-col items-center">
+            <span id="cd-days" class="font-display font-black italic text-3xl sm:text-5xl text-white">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-cyanGlow font-semibold mt-1.5" data-i18n="cd_days">Days</span>
+          </div>
+          <!-- Hours -->
+          <div class="glass-card rounded-2xl py-4 sm:py-6 px-2 flex flex-col items-center">
+            <span id="cd-hours" class="font-display font-black italic text-3xl sm:text-5xl text-white">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-cyanGlow font-semibold mt-1.5" data-i18n="cd_hours">Hours</span>
+          </div>
+          <!-- Minutes -->
+          <div class="glass-card rounded-2xl py-4 sm:py-6 px-2 flex flex-col items-center">
+            <span id="cd-minutes" class="font-display font-black italic text-3xl sm:text-5xl text-white">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-cyanGlow font-semibold mt-1.5" data-i18n="cd_minutes">Minutes</span>
+          </div>
+          <!-- Seconds -->
+          <div class="glass-card rounded-2xl py-4 sm:py-6 px-2 flex flex-col items-center">
+            <span id="cd-seconds" class="font-display font-black italic text-3xl sm:text-5xl text-goldEnd">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-cyanGlow font-semibold mt-1.5" data-i18n="cd_seconds">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: DESTINATION SHOWCASE (RADISSON BLU RESORT SAÏDIA)        -->
+    <!-- =================================================================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 reveal">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-8">
+          <p class="text-cyanGlow text-xs sm:text-sm font-bold uppercase tracking-[0.3em] mb-2" data-i18n="dest_eyebrow">OUR DESTINATION</p>
+          <h2 class="font-display font-black italic text-2xl sm:text-4xl md:text-5xl text-white tracking-tight">
+            RADISSON BLU RESORT SAÏDIA
+          </h2>
+          <div class="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-royal/30 border border-cyanGlow/40 text-xs sm:text-sm font-semibold text-cyan-200">
+            <svg class="w-4 h-4 text-goldEnd" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z" />
+            </svg>
+            <span data-i18n="dest_pin">Saïdia, Morocco</span>
+          </div>
+        </div>
+
+        <!-- Custom Twilight Coastal Resort Card (100% Reliable Inline SVG) -->
+        <div class="glass-card rounded-3xl overflow-hidden shadow-card-glow">
+          <div class="relative w-full h-64 sm:h-80 overflow-hidden">
+            <!-- Twilight Sunset, Palms & Glowing Pool SVG Scene -->
+            <svg class="w-full h-full object-cover" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-label="Radisson Blu Resort Saïdia Twilight Illustration">
+              <defs>
+                <linearGradient id="twilightSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#040E33" />
+                  <stop offset="45%" stop-color="#0F2D7A" />
+                  <stop offset="78%" stop-color="#1E40AF" />
+                  <stop offset="100%" stop-color="#D97706" stop-opacity="0.75" />
+                </linearGradient>
+                <radialGradient id="sunsetSun" cx="50%" cy="68%" r="32%">
+                  <stop offset="0%" stop-color="#FDE047" stop-opacity="0.95" />
+                  <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#1248C2" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="poolWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00B4FF" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#040E33" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sky & Sun Glow -->
+              <rect width="1000" height="420" fill="url(#twilightSky)" />
+              <rect width="1000" height="420" fill="url(#sunsetSun)" />
+              <circle cx="500" cy="245" r="52" fill="#FDE047" opacity="0.85" />
+
+              <!-- Subtle Stars -->
+              <circle cx="140" cy="60" r="1.8" fill="#FFFFFF" opacity="0.8" />
+              <circle cx="290" cy="40" r="1.4" fill="#00B4FF" opacity="0.9" />
+              <circle cx="720" cy="55" r="2" fill="#FFFFFF" opacity="0.8" />
+              <circle cx="860" cy="85" r="1.5" fill="#FDE047" opacity="0.8" />
+              <circle cx="580" cy="35" r="1.4" fill="#FFFFFF" opacity="0.6" />
+
+              <!-- Modern Resort Architecture Silhouette -->
+              <path d="M180,265 L180,210 L360,210 L360,265 Z" fill="#071645" opacity="0.92" />
+              <path d="M640,265 L640,205 L825,205 L825,265 Z" fill="#071645" opacity="0.92" />
+              <path d="M360,265 L360,228 L640,228 L640,265 Z" fill="#0A1F5C" opacity="0.92" />
+
+              <!-- Warm Resort Windows -->
+              <g fill="#FDE047" opacity="0.75">
+                <rect x="200" y="222" width="18" height="10" rx="2" />
+                <rect x="230" y="222" width="18" height="10" rx="2" />
+                <rect x="260" y="222" width="18" height="10" rx="2" />
+                <rect x="290" y="222" width="18" height="10" rx="2" />
+                <rect x="320" y="222" width="18" height="10" rx="2" />
+                <rect x="660" y="218" width="18" height="10" rx="2" />
+                <rect x="690" y="218" width="18" height="10" rx="2" />
+                <rect x="720" y="218" width="18" height="10" rx="2" />
+                <rect x="750" y="218" width="18" height="10" rx="2" />
+                <rect x="780" y="218" width="18" height="10" rx="2" />
+              </g>
+
+              <!-- Glowing Cyan Pool & Reflections -->
+              <rect x="0" y="265" width="1000" height="155" fill="url(#poolWater)" />
+              <ellipse cx="500" cy="298" rx="180" ry="12" fill="#FDE047" opacity="0.35" />
+              <ellipse cx="500" cy="332" rx="120" ry="7" fill="#00B4FF" opacity="0.45" />
+              <path d="M0,265 L1000,265" stroke="#00B4FF" stroke-width="2.5" opacity="0.8" />
+
+              <!-- Left Palm Tree Silhouette -->
+              <g fill="#040E33">
+                <path d="M95,380 Q115,260 135,155 L146,158 Q128,260 112,380 Z" />
+                <path d="M138,158 Q75,130 35,162 Q82,152 138,165 Z" />
+                <path d="M140,156 Q88,95 45,105 Q98,118 140,162 Z" />
+                <path d="M142,155 Q135,88 185,78 Q155,112 145,160 Z" />
+                <path d="M144,158 Q205,120 245,148 Q195,145 144,166 Z" />
+                <path d="M144,162 Q195,168 228,205 Q182,182 142,168 Z" />
+              </g>
+
+              <!-- Right Palm Tree Silhouette -->
+              <g fill="#040E33">
+                <path d="M905,380 Q885,265 865,160 L854,163 Q872,265 888,380 Z" />
+                <path d="M862,162 Q925,135 965,166 Q918,156 862,169 Z" />
+                <path d="M860,160 Q912,100 955,110 Q902,122 860,166 Z" />
+                <path d="M858,159 Q865,92 815,82 Q845,116 855,164 Z" />
+                <path d="M856,162 Q795,124 755,152 Q805,149 856,170 Z" />
+                <path d="M856,166 Q805,172 772,208 Q818,186 858,172 Z" />
+              </g>
+
+              <!-- Sleek Glowing Wave Divider at Bottom -->
+              <path d="M0,385 Q250,340 500,382 T1000,375 L1000,420 L0,420 Z" fill="#061442" />
+              <path d="M0,385 Q250,340 500,382 T1000,375" stroke="#00B4FF" stroke-width="2.5" fill="none" opacity="0.85" />
+            </svg>
+          </div>
+
+          <!-- Destination Copy + Google Maps Button -->
+          <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 bg-navy-950/60">
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed text-center md:text-left max-w-2xl" data-i18n="dest_copy">
+              Escape the everyday and join us at the stunning Radisson Blu Resort Saïdia for a full day of energy, connection, and celebration by the coast.
+            </p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Resort+Saidia" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-royal hover:bg-blue-600 border border-cyanGlow/50 text-white font-bold text-sm tracking-wide shadow-cyan-glow active:scale-95 transition-all">
+              <svg class="w-5 h-5 text-cyanGlow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span data-i18n="dest_maps">Open in Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: EVENT DETAILS, DRESS CODE & LOGISTICS (BENTO GRID)       -->
+    <!-- =================================================================== -->
+    <section class="py-12 sm:py-16 px-4 sm:px-6 reveal">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Card 1: Date & Time -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-royal to-cyanGlow flex items-center justify-center shadow-cyan-glow mb-5">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-[0.22em] text-cyanGlow mb-1" data-i18n="bento_date_label">DATE & TIME</p>
+              <h3 class="font-display font-extrabold italic text-xl sm:text-2xl text-white" data-i18n="bento_date_val">
+                Thursday, 24 December 2026
+              </h3>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-royal/40 border border-cyanGlow/30 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-goldEnd" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold" data-i18n="bento_time_label">SCHEDULE</p>
+                <p class="font-display font-bold text-base text-white">09:00 – 19:00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Dress Code & Official Royal Blue HA T-Shirt -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-cyanGlow mb-1" data-i18n="bento_dress_label">DRESS CODE</p>
+                <h3 class="font-display font-extrabold italic text-xl sm:text-2xl text-white" data-i18n="bento_dress_val">
+                  SURVETTE (Sportswear)
+                </h3>
+              </div>
+
+              <!-- Sleek Inline SVG Royal Blue HA T-Shirt with Hirschmann 'h' -->
+              <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[0_6px_14px_rgba(0,180,255,0.45)] animate-float" viewBox="0 0 120 120" fill="none" aria-label="Official Blue HA T-Shirt">
+                <path d="M36 20 L48 16 C52 24 68 24 72 16 L84 20 L108 38 L96 58 L84 50 L84 104 L36 104 L36 50 L24 58 L12 38 Z" fill="url(#tshirtGrad)" stroke="#7DD3FC" stroke-width="2.5" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="tshirtGrad" x1="12" y1="16" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E64F5" />
+                    <stop offset="100%" stop-color="#0E3899" />
+                  </linearGradient>
+                </defs>
+                <!-- Hirschmann 'h' emblem on chest -->
+                <g transform="translate(62, 37) scale(0.18)">
+                  <circle cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="9" />
+                  <path d="M51 7 C38 28 31 54 31 87" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" />
+                  <path d="M35 45 C46 27 65 30 71 53 C74 65 74 75 73 84" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="mt-5 px-4 py-3 rounded-2xl bg-royal/60 border border-cyanGlow/45 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-goldEnd shrink-0 shadow-gold-glow"></span>
+              <p class="text-xs sm:text-sm font-bold text-white leading-snug" data-i18n="bento_tshirt_badge">
+                Blue HA T-Shirt provided to every participant
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Transportation -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-royal to-cyanGlow flex items-center justify-center shadow-cyan-glow mb-5">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M5 11h14M6 19h12a2 2 0 002-2V7a3 3 0 00-3-3H7a3 3 0 00-3 3v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-[0.22em] text-cyanGlow mb-1" data-i18n="bento_trans_label">TRANSPORTATION</p>
+              <h3 class="font-display font-extrabold italic text-xl sm:text-2xl text-white flex items-center gap-2">
+                <span data-i18n="bento_trans_val">TRANSPORT ASSURED</span>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs not-italic">✓</span>
+              </h3>
+            </div>
+
+            <p class="mt-5 text-sm text-slate-200 leading-relaxed" data-i18n="bento_trans_copy">
+              Pick-up from your usual location — sit back and enjoy the ride, organized transport is arranged for every participant.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 6: PROGRAM HIGHLIGHTS ("A DAY FILLED WITH")                 -->
+    <!-- =================================================================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 reveal">
+      <div class="max-w-5xl mx-auto">
+        <!-- Brush-Stroke Section Header -->
+        <div class="text-center mb-10 sm:mb-12">
+          <div class="relative inline-flex items-center justify-center px-8 py-3">
+            <svg class="absolute inset-0 w-full h-full -z-10 drop-shadow-[0_6px_18px_rgba(18,72,194,0.65)]" viewBox="0 0 380 68" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M14,10 C90,3 295,2 366,10 C376,11 378,24 371,34 C377,44 373,57 359,60 C275,66 95,65 18,58 C6,57 2,44 9,34 C3,23 6,11 14,10 Z" fill="#1248C2" />
+            </svg>
+            <h2 class="font-display font-black italic text-xl sm:text-3xl text-white uppercase tracking-wider" data-i18n="prog_title">
+              A DAY FILLED WITH:
+            </h2>
+          </div>
+        </div>
+
+        <!-- 4 Feature Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <!-- 1. Amazing Challenges -->
+          <div class="glass-card rounded-3xl p-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-royal to-cyanGlow flex items-center justify-center shadow-cyan-glow mb-5">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9V5a1 1 0 011-1h8a1 1 0 011 1v7a5 5 0 01-10 0zM7 6H4a1 1 0 00-1 1v1a4 4 0 004 4m10-6h3a1 1 0 011 1v1a4 4 0 01-4 4" />
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold italic text-lg text-white mb-2" data-i18n="prog_1_title">Amazing Challenges</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prog_1_desc">
+              Put your skills, energy, and team spirit to the test in fun group activities.
+            </p>
+          </div>
+
+          <!-- 2. Special Surprises -->
+          <div class="glass-card rounded-3xl p-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-royal to-cyanGlow flex items-center justify-center shadow-cyan-glow mb-5">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold italic text-lg text-white mb-2" data-i18n="prog_2_title">Special Surprises</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prog_2_desc">
+              Exciting moments and unexpected highlights waiting to be unveiled all day.
+            </p>
+          </div>
+
+          <!-- 3. Team Moments -->
+          <div class="glass-card rounded-3xl p-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-royal to-cyanGlow flex items-center justify-center shadow-cyan-glow mb-5">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold italic text-lg text-white mb-2" data-i18n="prog_3_title">Team Moments</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prog_3_desc">
+              Connect, bond, laugh, and create unforgettable memories together.
+            </p>
+          </div>
+
+          <!-- 4. Music & Celebration -->
+          <div class="glass-card rounded-3xl p-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-royal to-cyanGlow flex items-center justify-center shadow-cyan-glow mb-5">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold italic text-lg text-white mb-2" data-i18n="prog_4_title">Music & Celebration</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prog_4_desc">
+              Unwind, celebrate our shared achievements, and enjoy the festive vibes.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- FEATURED VIP SPOTLIGHT: MYSTERY GIFTS -->
+        <div class="mt-6 sm:mt-8 relative rounded-3xl p-6 sm:p-9 overflow-hidden bg-gradient-to-br from-goldStart/15 via-navy-900/90 to-navy-950/95 border border-goldStart/50 shadow-gold-glow reveal">
+          <!-- Soft Golden Ambient Glow -->
+          <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-goldStart/20 blur-[85px] pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-cyanGlow/15 blur-[85px] pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-7">
+            <!-- Left Content: Badge, Title, Description & 4 Prize Pills -->
+            <div class="flex-1 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldStart/20 border border-goldEnd/50 text-goldEnd text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] mb-3">
+                <span>✦</span>
+                <span data-i18n="mg_badge">DURING DINNER</span>
+                <span>✦</span>
+              </div>
+
+              <div class="flex items-center justify-center lg:justify-start gap-3 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-goldStart to-goldEnd flex items-center justify-center shadow-gold-glow shrink-0">
+                  <svg class="w-6 h-6 text-navy-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                  </svg>
+                </div>
+                <h3 class="font-script text-3xl sm:text-4xl text-gradient-gold leading-none" data-i18n="mg_title">
+                  Mystery Gifts
+                </h3>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="mg_desc">
+                Numbered mystery gifts distributed randomly during dinner: headphones, watches, gift vouchers, spa experiences.
+              </p>
+
+              <!-- 4 Sleek Glass/Gold Prize Pills -->
+              <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <!-- Headphones -->
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-950/75 border border-goldStart/40 text-xs sm:text-sm font-semibold text-white">
+                  <svg class="w-4 h-4 text-goldEnd" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 14v-2a8 8 0 0116 0v2m-2 0h1a1 1 0 011 1v3a2 2 0 01-2 2h-1a1 1 0 01-1-1v-4a1 1 0 011-1zm-12 0H5a1 1 0 00-1 1v3a2 2 0 002 2h1a1 1 0 001-1v-4a1 1 0 00-1-1z" />
+                  </svg>
+                  <span data-i18n="mg_prize_1">Headphones</span>
+                </span>
+
+                <!-- Watches -->
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-950/75 border border-goldStart/40 text-xs sm:text-sm font-semibold text-white">
+                  <svg class="w-4 h-4 text-goldEnd" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="6" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3l2 1M9 3h6l1 3H8l1-3zm0 18h6l1-3H8l1 3z" />
+                  </svg>
+                  <span data-i18n="mg_prize_2">Watches</span>
+                </span>
+
+                <!-- Gift Vouchers -->
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-950/75 border border-goldStart/40 text-xs sm:text-sm font-semibold text-white">
+                  <svg class="w-4 h-4 text-goldEnd" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                  </svg>
+                  <span data-i18n="mg_prize_3">Gift Vouchers</span>
+                </span>
+
+                <!-- Spa Experiences -->
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-950/75 border border-goldStart/40 text-xs sm:text-sm font-semibold text-white">
+                  <svg class="w-4 h-4 text-goldEnd" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                  <span data-i18n="mg_prize_4">Spa Experiences</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Interactive Mystery Numbered Boxes -->
+            <div class="flex flex-col items-center shrink-0">
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="shakeMysteryBox(this, '#07')" class="group relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-gradient-to-br from-royal/60 to-navy-950 border-2 border-goldStart/60 hover:border-goldEnd flex flex-col items-center justify-center shadow-gold-glow transition-transform active:scale-95">
+                  <span class="text-xl mb-0.5">🎁</span>
+                  <span class="font-display font-black italic text-sm text-goldEnd">#07</span>
+                </button>
+                <button type="button" onclick="shakeMysteryBox(this, '#14')" class="group relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-gradient-to-br from-goldStart/30 to-navy-950 border-2 border-goldEnd hover:scale-105 flex flex-col items-center justify-center shadow-gold-glow transition-transform active:scale-95 -translate-y-2">
+                  <span class="text-2xl mb-0.5">🎁</span>
+                  <span class="font-display font-black italic text-sm text-white">#14</span>
+                </button>
+                <button type="button" onclick="shakeMysteryBox(this, '#24')" class="group relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-gradient-to-br from-royal/60 to-navy-950 border-2 border-goldStart/60 hover:border-goldEnd flex flex-col items-center justify-center shadow-gold-glow transition-transform active:scale-95">
+                  <span class="text-xl mb-0.5">🎁</span>
+                  <span class="font-display font-black italic text-sm text-goldEnd">#24</span>
+                </button>
+              </div>
+              <p class="mt-3 text-[11px] uppercase tracking-[0.2em] text-goldEnd/90 font-semibold" data-i18n="mg_hint">
+                Tap a box for a teaser ✨
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 8: FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-cyanGlow/15 bg-navy-950/85 backdrop-blur-md py-12 px-4 sm:px-6 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center">
+      <!-- Official Hirschmann Automotive Stacked SVG Logo -->
+      <div class="flex flex-col items-center mb-5">
+        <svg class="w-14 h-14 mb-2.5" viewBox="0 0 100 100" fill="none" aria-label="Hirschmann Automotive">
+          <circle cx="50" cy="50" r="44" stroke="#00B4FF" stroke-width="7.5" />
+          <path d="M51 7 C38 28 31 54 31 87" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+          <path d="M35 45 C46 27 65 30 71 53 C74 65 74 75 73 84" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+        </svg>
+        <div class="font-display font-extrabold tracking-[0.18em] text-base sm:text-lg text-white">HIRSCHMANN</div>
+        <div class="font-sans font-medium tracking-[0.3em] text-[10px] sm:text-xs text-slate-400 mt-0.5">AUTOMOTIVE</div>
+      </div>
+
+      <!-- Motto -->
+      <p class="font-display font-black italic text-base sm:text-lg tracking-wider text-gradient-cyan-gold uppercase mb-5" data-i18n="footer_motto">
+        OUR VALUES, OUR STRENGTH!
+      </p>
+
+      <!-- Bottom Bar -->
+      <div class="text-xs text-slate-400 tracking-[0.22em] uppercase font-semibold">
+        HA OU • TEAM BUILDING • 24.12.2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Floating Toast Notification (No alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-[130] px-5 py-3 rounded-full bg-navy-900/95 border border-cyanGlow/50 text-white text-xs sm:text-sm font-semibold shadow-cyan-glow flex items-center gap-2">
+    <span class="text-goldEnd">✓</span>
+    <span id="toastMsg">Calendar invite downloaded!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: BILINGUAL I18N, ENVELOPE, COUNTDOWN, ICS, CANVAS & CONFETTI -->
+  <!-- ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+     * 1. BILINGUAL DICTIONARY (EN / FR)
+     * --------------------------------------------------------------------- */
+    const translations = {
+      en: {
+        intro_badge: "OFFICIAL INVITATION",
+        intro_headline: "An invitation awaits you...",
+        card_label: "INVITATION",
+        intro_cta: "TAP THE ENVELOPE",
+        intro_skip: "Skip intro",
+        hero_pre: "Something exciting is coming...",
+        hero_first: "THE FIRST",
+        hero_sub: "One Team. One Journey. One Celebration.",
+        hero_pill: "24 DECEMBER 2026 • RADISSON BLU – SAÏDIA",
+        btn_calendar: "Add to Calendar",
+        btn_discover: "Discover the Day",
+        countdown_title: "Are you ready?",
+        cd_days: "Days",
+        cd_hours: "Hours",
+        cd_minutes: "Minutes",
+        cd_seconds: "Seconds",
+        dest_eyebrow: "OUR DESTINATION",
+        dest_pin: "Saïdia, Morocco",
+        dest_copy: "Escape the everyday and join us at the stunning Radisson Blu Resort Saïdia for a full day of energy, connection, and celebration by the coast.",
+        dest_maps: "Open in Google Maps",
+        bento_date_label: "DATE & TIME",
+        bento_date_val: "Thursday, 24 December 2026",
+        bento_time_label: "SCHEDULE",
+        bento_dress_label: "DRESS CODE",
+        bento_dress_val: "SURVETTE (Sportswear)",
+        bento_tshirt_badge: "Blue HA T-Shirt provided to every participant",
+        bento_trans_label: "TRANSPORTATION",
+        bento_trans_val: "TRANSPORT ASSURED",
+        bento_trans_copy: "Pick-up from your usual location — sit back and enjoy the ride, organized transport is arranged for every participant.",
+        prog_title: "A DAY FILLED WITH:",
+        prog_1_title: "Amazing Challenges",
+        prog_1_desc: "Put your skills, energy, and team spirit to the test in fun group activities.",
+        prog_2_title: "Special Surprises",
+        prog_2_desc: "Exciting moments and unexpected highlights waiting to be unveiled all day.",
+        prog_3_title: "Team Moments",
+        prog_3_desc: "Connect, bond, laugh, and create unforgettable memories together.",
+        prog_4_title: "Music & Celebration",
+        prog_4_desc: "Unwind, celebrate our shared achievements, and enjoy the festive vibes.",
+        mg_badge: "DURING DINNER",
+        mg_title: "Mystery Gifts",
+        mg_desc: "Numbered mystery gifts distributed randomly during dinner: headphones, watches, gift vouchers, spa experiences.",
+        mg_prize_1: "Headphones",
+        mg_prize_2: "Watches",
+        mg_prize_3: "Gift Vouchers",
+        mg_prize_4: "Spa Experiences",
+        mg_hint: "Tap a box for a teaser ✨",
+        mg_toast: "Mystery Box {num} is sealed until dinner! 🎁✨",
+        cel_script: "Save the Date",
+        cel_title: "YOU ARE PART OF THE STORY!",
+        cel_copy: "You are officially invited! Because every achievement deserves to be celebrated — your presence makes the difference.",
+        btn_celebrate: "Count Me In! 🎉",
+        cel_badge: "See you there!",
+        footer_motto: "OUR VALUES, OUR STRENGTH!",
+        toast_ics: "Calendar file (.ics) downloaded!"
+      },
+      fr: {
+        intro_badge: "INVITATION OFFICIELLE",
+        intro_headline: "Une invitation vous attend...",
+        card_label: "INVITATION",
+        intro_cta: "TOUCHEZ L'ENVELOPPE",
+        intro_skip: "Passer l'intro",
+        hero_pre: "Quelque chose d'exceptionnel arrive...",
+        hero_first: "LE PREMIER",
+        hero_sub: "Une Équipe. Un Parcours. Une Célébration.",
+        hero_pill: "24 DÉCEMBRE 2026 • RADISSON BLU – SAÏDIA",
+        btn_calendar: "Ajouter au calendrier",
+        btn_discover: "Découvrir la journée",
+        countdown_title: "Êtes-vous prêt(e) ?",
+        cd_days: "Jours",
+        cd_hours: "Heures",
+        cd_minutes: "Minutes",
+        cd_seconds: "Secondes",
+        dest_eyebrow: "NOTRE DESTINATION",
+        dest_pin: "Saïdia, Maroc",
+        dest_copy: "Évadez-vous du quotidien et rejoignez-nous au magnifique Radisson Blu Resort Saïdia pour une journée pleine d'énergie, de partage et de célébration au bord de la mer.",
+        dest_maps: "Ouvrir dans Google Maps",
+        bento_date_label: "DATE & HORAIRE",
+        bento_date_val: "Jeudi 24 Décembre 2026",
+        bento_time_label: "HORAIRE",
+        bento_dress_label: "CODE VESTIMENTAIRE",
+        bento_dress_val: "SURVETTE (Tenue de sport)",
+        bento_tshirt_badge: "T-Shirt bleu HA fourni à chaque participant",
+        bento_trans_label: "TRANSPORT",
+        bento_trans_val: "TRANSPORT ASSURÉ",
+        bento_trans_copy: "Prise en charge depuis votre point habituel — installez-vous confortablement, le transport est assuré pour tous les participants.",
+        prog_title: "UNE JOURNÉE RYTHMÉE PAR :",
+        prog_1_title: "Défis Incroyables",
+        prog_1_desc: "Mettez vos talents, votre énergie et votre esprit d'équipe à l'épreuve.",
+        prog_2_title: "Surprises Spéciales",
+        prog_2_desc: "Des moments forts et des surprises inattendues tout au long de la journée.",
+        prog_3_title: "Moments d'Équipe",
+        prog_3_desc: "Partagez, échangez et créez des souvenirs inoubliables ensemble.",
+        prog_4_title: "Musique & Célébration",
+        prog_4_desc: "Détendez-vous et célébrez nos réussites communes dans une ambiance festive.",
+        mg_badge: "PENDANT LE DÎNER",
+        mg_title: "Mystery Gifts",
+        mg_desc: "Des cadeaux numérotés distribués au hasard pendant le dîner : écouteurs, montres, bons cadeaux, expériences spa.",
+        mg_prize_1: "Écouteurs",
+        mg_prize_2: "Montres",
+        mg_prize_3: "Bons cadeaux",
+        mg_prize_4: "Expériences spa",
+        mg_hint: "Touchez un coffret ✨",
+        mg_toast: "Le coffret {num} reste secret jusqu'au dîner ! 🎁✨",
+        cel_script: "Réservez la date",
+        cel_title: "VOUS FAITES PARTIE DE L'HISTOIRE !",
+        cel_copy: "Vous êtes officiellement invité(e) ! Parce que chaque réussite mérite d'être célébrée — votre présence fait toute la différence.",
+        btn_celebrate: "J'y serai ! 🎉",
+        cel_badge: "À très bientôt !",
+        footer_motto: "NOS VALEURS, NOTRE FORCE !",
+        toast_ics: "Fichier calendrier (.ics) téléchargé !"
+      }
+    };
+
+    let currentLang = "en";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update all translatable elements
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      // Update toggle pill active styles
+      document.querySelectorAll(".lang-btn-en").forEach((btn) => {
+        if (lang === "en") {
+          btn.classList.add("bg-cyanGlow", "text-navy-950", "shadow-cyan-glow");
+          btn.classList.remove("text-slate-300", "hover:text-white");
+        } else {
+          btn.classList.remove("bg-cyanGlow", "text-navy-950", "shadow-cyan-glow");
+          btn.classList.add("text-slate-300", "hover:text-white");
+        }
+      });
+
+      document.querySelectorAll(".lang-btn-fr").forEach((btn) => {
+        if (lang === "fr") {
+          btn.classList.add("bg-cyanGlow", "text-navy-950", "shadow-cyan-glow");
+          btn.classList.remove("text-slate-300", "hover:text-white");
+        } else {
+          btn.classList.remove("bg-cyanGlow", "text-navy-950", "shadow-cyan-glow");
+          btn.classList.add("text-slate-300", "hover:text-white");
+        }
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+     * 2. INTERACTIVE ENVELOPE REVEAL
+     * --------------------------------------------------------------------- */
+    const introOverlay = document.getElementById("introOverlay");
+    const envelope = document.getElementById("envelope");
+    const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+    let envelopeOpened = false;
+
+    function openEnvelopeSequence() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      envelope.classList.add("opened");
+
+      // Fire confetti as the invitation card slides out
+      setTimeout(() => {
+        fireConfetti(90);
+      }, 380);
+
+      // Fade out overlay smoothly
+      setTimeout(() => {
+        introOverlay.style.opacity = "0";
+        introOverlay.style.pointerEvents = "none";
+        document.body.classList.remove("overlay-active");
+        setTimeout(() => {
+          introOverlay.style.display = "none";
+        }, 700);
+      }, 1450);
+    }
+
+    function skipIntro() {
+      envelopeOpened = true;
+      introOverlay.style.opacity = "0";
+      introOverlay.style.pointerEvents = "none";
+      document.body.classList.remove("overlay-active");
+      setTimeout(() => {
+        introOverlay.style.display = "none";
+      }, 500);
+    }
+
+    envelope.addEventListener("click", openEnvelopeSequence);
+    envelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelopeSequence();
+      }
+    });
+    openEnvelopeBtn.addEventListener("click", openEnvelopeSequence);
+    skipIntroBtn.addEventListener("click", skipIntro);
+
+    /* -----------------------------------------------------------------------
+     * 3. LIVE COUNTDOWN TO DEC 24, 2026 09:00:00 (UTC+1 MOROCCO)
+     * --------------------------------------------------------------------- */
+    const targetDate = new Date("2026-12-24T09:00:00+01:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* -----------------------------------------------------------------------
+     * 4. REAL .ICS CALENDAR FILE GENERATOR
+     * --------------------------------------------------------------------- */
+    function downloadICS() {
+      try {
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Hirschmann Automotive//HA OU Team Building//EN",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:ha-ou-teambuilding-2026@hirschmann-automotive.com",
+          "DTSTAMP:20261217T200000Z",
+          "DTSTART:20261224T080000Z",
+          "DTEND:20261224T180000Z",
+          "SUMMARY:The First HA OU Team Building - Hirschmann Automotive",
+          "DESCRIPTION:One Team. One Journey. One Celebration. Dress Code: Survette (Blue HA T-Shirt provided). Transport Assured from your usual pickup location.",
+          "LOCATION:Radisson Blu Resort Saïdia, Saïdia, Morocco",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "HA-OU-Team-Building-2026.ics";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast(translations[currentLang].toast_ics);
+      } catch (err) {
+        console.error("Calendar download error:", err);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = message;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 3000);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 5. CELEBRATION BUTTON + CONFETTI ENGINE (GOLD, CYAN, ROYAL BLUE)
+     * --------------------------------------------------------------------- */
+    function triggerCelebration() {
+      fireConfetti(140);
+      const badge = document.getElementById("seeYouBadge");
+      badge.classList.remove("hidden");
+    }
+
+    function shakeMysteryBox(el, num) {
+      el.classList.remove("mystery-shake");
+      void el.offsetWidth; // trigger reflow to restart animation
+      el.classList.add("mystery-shake");
+      fireConfetti(35);
+      const msg = translations[currentLang].mg_toast.replace("{num}", num);
+      showToast(msg);
+    }
+
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimating = false;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function fireConfetti(count = 100) {
+      const colors = ["#EAB308", "#FDE047", "#00B4FF", "#1248C2", "#FFFFFF"];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.45 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+      if (!confettiAnimating) {
+        confettiAnimating = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const p = confettiPieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32; // gravity
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        p.life -= 0.009;
+
+        if (p.life <= 0 || p.y > confettiCanvas.height + 20) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      }
+
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimating = false;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+     * 6. AMBIENT STARFIELD & SWEEPING CYAN LIGHT TRAILS CANVAS
+     * --------------------------------------------------------------------- */
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    let stars = [];
+    let trails = [];
+
+    function initBackground() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+
+      const starCount = Math.min(85, Math.floor((bgCanvas.width * bgCanvas.height) / 14000));
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.015 + 0.005,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      trails = Array.from({ length: 4 }, (_, i) => ({
+        y: (bgCanvas.height / 5) * (i + 1),
+        amp: 30 + i * 15,
+        speed: 0.0006 + i * 0.00025,
+        offset: i * 1.8
+      }));
+    }
+
+    function animateBackground(time) {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+      // Draw twinkling stars
+      for (const s of stars) {
+        const twinkle = 0.4 + 0.6 * Math.sin(time * s.speed + s.phase);
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(186, 230, 253, ${s.alpha * twinkle})`;
+        bgCtx.fill();
+      }
+
+      // Draw subtle sweeping cyan automotive light trails
+      for (const t of trails) {
+        bgCtx.beginPath();
+        for (let x = 0; x <= bgCanvas.width; x += 24) {
+          const y = t.y + Math.sin(x * 0.003 + time * t.speed + t.offset) * t.amp;
+          if (x === 0) bgCtx.moveTo(x, y);
+          else bgCtx.lineTo(x, y);
+        }
+        const grad = bgCtx.createLinearGradient(0, 0, bgCanvas.width, 0);
+        grad.addColorStop(0, "rgba(0, 180, 255, 0)");
+        grad.addColorStop(0.5, "rgba(0, 180, 255, 0.14)");
+        grad.addColorStop(1, "rgba(18, 72, 194, 0)");
+        bgCtx.strokeStyle = grad;
+        bgCtx.lineWidth = 2;
+        bgCtx.stroke();
+      }
+
+      requestAnimationFrame(animateBackground);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 7. SCROLL REVEAL OBSERVER & INIT
+     * --------------------------------------------------------------------- */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    window.addEventListener("resize", () => {
+      resizeConfettiCanvas();
+      initBackground();
+    });
+
+    window.onload = function () {
+      setLanguage("en");
+      resizeConfettiCanvas();
+      initBackground();
+      requestAnimationFrame(animateBackground);
+    };
+  </script>
+</body>
+</html>
